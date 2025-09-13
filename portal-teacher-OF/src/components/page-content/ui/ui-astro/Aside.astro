@@ -1,0 +1,97 @@
+---
+import OptifaceIcon from "@/icons/Astro/Optiface-icon.astro";
+import BurguerIcon from "@/icons/Astro/BurguerIcon.astro";
+import CloseIcon from "@/icons/Astro/CloseIcon.astro";
+import UserInfo from "@/components/page-content/react-content/info/UserInfo";
+import { LayoutDashboard, Users, FileText, LogOut } from "lucide-react";
+
+const { pathname } = Astro.url;
+const menuItems = [
+  { href: "/Dashboard", label: "Dashboard", icon: "LayoutDashboard" },
+  { href: "/AtendancePage", label: "Asistencia", icon: "Users" },
+  { href: "/ReportPage", label: "Reportes", icon: "FileText" },
+];
+---
+
+<button
+  id="drawer-toggle"
+  type="button"
+  class="inline-flex items-center p-2 mt-2 ml-3 text-sm text-cincWhite rounded-lg sm:hidden hover:bg-gray-200 focus:outline-none focus:ring-2 focus:ring-cincWhite"
+  aria-label="Toggle sidebar"
+>
+  <span class="sr-only">Open sidebar</span>
+  <BurguerIcon />
+</button>
+
+<aside
+  id="default-sidebar"
+  class="fixed top-0 left-0 z-40 w-full sm:w-64 h-screen transition-transform -translate-x-full sm:translate-x-0"
+  aria-label="Sidenav"
+>
+  <div
+    class="overflow-y-auto py-5 px-3 h-full bg-white border-r border-gray-200 relative"
+  >
+    <button
+      id="close-sidebar"
+      type="button"
+      class="absolute top-4 right-4 text-gray-800 sm:hidden hover:bg-gray-200 focus:outline-none focus:ring-2 focus:ring-gray-600 rounded-lg p-2"
+      aria-label="Close sidebar"
+    >
+      <CloseIcon />
+    </button>
+
+    <div class="p-2 flex justify-center">
+      <span class="text-gray-900 font-bold text-2xl">OptiFace</span>
+    </div>
+
+    <div class="border-t border-gray-200">
+      <UserInfo client:load />
+    </div>
+
+    <ul class="flex flex-col gap-2 px-2 py-6 text-lg tracking-wider">
+      <li>
+        <a
+          href="/Dashboard"
+          class={`flex items-center gap-3 px-4 py-2 rounded-lg transition ${
+            pathname === "/Dashboard"
+              ? "bg-black text-white"
+              : "text-gray-700 hover:bg-gray-100 hover:text-black"
+          }`}
+        >
+          <LayoutDashboard className="w-5 h-5" client:only="react" />
+          <span>Dashboard</span>
+        </a>
+      </li>
+      <li>
+        <a
+          href="/AtendancePage"
+          class={`flex items-center gap-3 px-4 py-2 rounded-lg transition ${
+            pathname === "/AtendancePage"
+              ? "bg-black text-white"
+              : "text-gray-700 hover:bg-gray-100 hover:text-black"
+          }`}
+        >
+          <Users className="w-5 h-5" client:only="react" />
+          <span>Asistencia</span>
+        </a>
+      </li>
+      <li>
+        <a
+          href="/ReportPage"
+          class={`flex items-center gap-3 px-4 py-2 rounded-lg transition ${
+            pathname === "/ReportPage"
+              ? "bg-black text-white"
+              : "text-gray-700 hover:bg-gray-100 hover:text-black"
+          }`}
+        >
+          <FileText className="w-5 h-5" client:only="react" />
+          <span>Reportes</span>
+        </a>
+      </li>
+    </ul>
+
+    <div class="px-2 border-t border-gray-200 pt-4"></div>
+  </div>
+</aside>
+
+<script src="/js/tooglesidebar.js" is:inline></script>

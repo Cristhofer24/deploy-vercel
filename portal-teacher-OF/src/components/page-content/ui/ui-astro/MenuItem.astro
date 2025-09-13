@@ -1,0 +1,15 @@
+---
+const { href: Hreft = "" } = Astro.props;
+---
+
+<div class="group rounded-md w-full">
+    <li>
+        <a
+            href={Hreft}
+            class="gap-2 flex group-hover:gap-3 text-cincWhite items-center
+    py-3 px-5 font-medium transition-all duration-300"
+        >
+            <slot />
+        </a>
+    </li>
+</div>

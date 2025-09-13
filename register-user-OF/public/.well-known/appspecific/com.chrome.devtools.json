@@ -1,0 +1,13 @@
+{
+  "name": "OptiFace Frontend",
+  "description": "Aplicación de registro de usuarios con reconocimiento facial",
+  "version": "1.0.0",
+  "devtools": {
+    "enabled": true,
+    "features": [
+      "react",
+      "typescript",
+      "tailwind"
+    ]
+  }
+}

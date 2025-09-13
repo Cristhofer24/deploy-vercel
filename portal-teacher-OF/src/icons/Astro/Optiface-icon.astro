@@ -1,0 +1,17 @@
+---
+interface Props {
+  width?: string;
+  height?: string;
+  className?: string;
+}
+
+const { 
+  width = "w-20", 
+  height = "h-8", 
+  className = "" 
+} = Astro.props;
+---
+
+<picture class={`${width} ${height} flex items-center justify-center ${className}`}>
+  
+</picture> 

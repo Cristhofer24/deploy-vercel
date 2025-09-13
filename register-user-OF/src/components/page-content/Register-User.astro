@@ -1,0 +1,106 @@
+---
+import UserIcon from "@/icons/icons-astro/User-icon.astro";
+import Viewsteps from "./react/View-steps";
+import { config } from "@/config";
+
+const apiBase = config.api.apiOrganizations;
+const apiKeyHeader = config.headers.apiKeyHeader;
+const apiKeyValue = config.headers.apiKeyValue;
+---
+
+<section class="flex flex-col p-4 w-full">
+  <div class="p-4 flex flex-row justify-center sm:gap-3 gap-2">
+    <UserIcon class="sm:w-18 sm:h-18 w-12 h-12 text-greenSpark" />
+    <div class="flex flex-col">
+      <!-- 👇 Saludo dinámico de la organización -->
+      <span
+        id="institution-greeting"
+        class="text-greenSpark font-extrabold sm:text-xl text-lg leading-tight mb-1"
+        aria-live="polite"></span>
+
+      <h1
+        class="uppercase text-greenSpark font-bold sm:text-2xl sm:mt-1 text-lg mt-2"
+      >
+        Registro de usuarios
+      </h1>
+    </div>
+  </div>
+
+  <div class="flex flex-col items-center justify-center">
+    <Viewsteps client:visible />
+  </div>
+</section>
+
+<!-- Script para pintar nombre de la organización -->
+<script type="module" define:vars={{ apiBase, apiKeyHeader, apiKeyValue }}>
+  const GREETING_ID = "institution-greeting";
+
+  async function renderGreeting() {
+    const el = document.getElementById(GREETING_ID);
+    if (!el) return;
+
+    const id = localStorage.getItem("organizationId");
+    if (!id) {
+      el.style.display = "none";
+      return;
+    }
+
+    const cacheKey = `institutionName:${id}`;
+    const cached = localStorage.getItem(cacheKey);
+
+    // Mostrar caché inmediato
+    if (cached) {
+      el.textContent = `Bienvenido a tu Organización: ${cached}`;
+      el.style.display = "";
+    } else {
+      el.textContent = "Cargando organización…";
+      el.style.display = "";
+    }
+
+    // Refrescar desde API
+    try {
+      const BASE = (apiBase || "").replace(/\/$/, "");
+      const res = await fetch(`${BASE}/organization/all`, {
+        headers: { [apiKeyHeader]: apiKeyValue },
+        credentials: "omit",
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+
+      const data = await res.json();
+      const list = Array.isArray(data)
+        ? data
+        : Array.isArray(data?.data)
+          ? data.data
+          : Array.isArray(data?.content)
+            ? data.content
+            : Array.isArray(data?.organizaciones)
+              ? data.organizaciones
+              : Array.isArray(data?.organizations)
+                ? data.organizations
+                : [];
+
+      const found = list.find((it) => it?.organizationId === id);
+      const name = (found?.nameOrganization || "").trim();
+
+      if (name) {
+        localStorage.setItem(cacheKey, name);
+        el.textContent = `Bienvenido a tu Organización: ${name}`;
+        el.style.display = "";
+      } else if (!cached) {
+        el.style.display = "none";
+      }
+    } catch {
+      if (!cached) el.style.display = "none";
+    }
+  }
+
+  renderGreeting();
+
+  // Reejecutar en navegación o visibilidad
+  window.addEventListener("pageshow", renderGreeting);
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") renderGreeting();
+  });
+  document.addEventListener("astro:page-load", renderGreeting);
+  document.addEventListener("astro:after-swap", renderGreeting);
+</script>

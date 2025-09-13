@@ -1,0 +1,59 @@
+---
+
+import Sidebar from "@/react/layouts/Sidebar";
+import Header from "@/react/layouts/Header";
+import Security from "@/middleware/Security";
+import "@/styles/global.css";
+import { ClientRouter } from "astro:transitions";
+
+const {title:Title=""} = Astro.props
+---
+<!doctype html>
+<html lang="es">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width" />
+		<link rel="icon" type="image/svg+xml" href="https://play-lh.googleusercontent.com/CYyCPvw2EzYdU13zwSf_PG5bf7NnGTeN_Qgk1SjRpzqItmfhoMYlUCpOga5Bsj04ovrz=s256-rw" />
+		<meta name="generator" content={Astro.generator} />
+		<title>{Title}</title>
+		<ClientRouter fallback="none"/>
+	</head>
+	<body>
+        <div id="security-wrapper">
+            <Security client:load>
+                <div class="antialiased bg-cincWhite min-h-screen">
+                    <div class="flex min-h-screen">
+                        <!-- Sidebar a la izquierda -->
+                        <div id="default-sidebar" class="fixed left-0 top-0 h-full sidebar-container">
+                            <Sidebar client:load />
+                        </div>
+
+                        <!-- Contenido principal -->
+                        <div id="main-content" class="main-content flex-1 flex flex-col layout-transition">
+                            <!-- Header en la parte superior -->
+                            <div data-header class="header-container header-transition">
+                                <Header client:load />
+                            </div>
+
+                            <!-- Contenido principal -->
+                            <main class="flex-1 p-6 bg-cincWhite main-content-area">
+                                <slot/>
+                            </main>
+                        </div>
+                    </div>
+                </div>
+            </Security>
+        </div>
+	</body>
+	<script src="/js/responsiveUser.js" is:inline/>
+	<script src="/js/tooglesidebar.js" is:inline/>
+</html>
+
+<style>
+	html,
+	body {
+		margin: 0;
+		width: 100%;
+		height: 100%;
+	}
+</style>

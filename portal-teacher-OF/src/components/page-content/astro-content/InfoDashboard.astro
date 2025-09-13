@@ -1,0 +1,111 @@
+---
+import StudentAdminIcon from "@/icons/Astro/StudentAdminIcon.astro";
+import AttendanceDashboard from "../react-content/Items/AttendanceDashboard";
+---
+
+<main class="container mx-auto px-4 py-8">
+  <header
+    class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-8"
+  >
+    <StudentAdminIcon class="h-12 w-12 sm:h-16 sm:w-16 text-gray-900" />
+
+    <div class="flex flex-col items-center sm:items-start">
+      <div
+        id="institution-name-slot"
+        aria-live="polite"
+        class="text-2xl sm:text-3xl font-extrabold text-gray-900 drop-shadow leading-tight text-center sm:text-left"
+      >
+      </div>
+
+      <h1
+        class="text-xl sm:text-2xl font-bold text-gray-900 drop-shadow text-center sm:text-left"
+      >
+        Dashboard de Administración
+      </h1>
+    </div>
+  </header>
+
+  <section
+    class="flex flex-col items-center justify-center min-h-[50vh] bg-white/5 rounded-lg p-6"
+  >
+    <AttendanceDashboard client:load />
+  </section>
+
+  <script type="module">
+    (() => {
+      const SLOT_ID = "institution-name-slot";
+
+      const paint = (name) => {
+        const el = document.getElementById(SLOT_ID);
+        if (!el) return;
+        el.textContent = `Bienvenido a tu Organización: ${name}`;
+        el.style.display = "";
+      };
+
+      const render = async () => {
+        const el = document.getElementById(SLOT_ID);
+        if (!el) return;
+
+        const id =
+          typeof window !== "undefined"
+            ? localStorage.getItem("organizationId")
+            : null;
+        if (!id) {
+          el.style.display = "none";
+          return;
+        }
+
+        const cacheKey = `institutionName:${id}`;
+        const cached = localStorage.getItem(cacheKey);
+        if (cached) paint(cached);
+
+        try {
+          // ✅ corregido: sin ?path, ahora va directo al subpath
+          const res = await fetch(
+            `/api/proxy/organizaciones/organization/all`,
+            {
+              headers: {
+                "Content-Type": "application/json",
+                "api-key": import.meta.env.API_KEY || "",
+                Authorization: `Bearer ${localStorage.getItem("auth_token") || ""}`,
+              },
+            }
+          );
+
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+
+          const data = await res.json();
+          const list = Array.isArray(data)
+            ? data
+            : Array.isArray(data?.data)
+              ? data.data
+              : Array.isArray(data?.content)
+                ? data.content
+                : Array.isArray(data?.organizaciones)
+                  ? data.organizaciones
+                  : [];
+
+          const found = list.find((it) => it?.organizationId === id);
+          const name = (found?.nameOrganization || "").trim();
+
+          if (name) {
+            localStorage.setItem(cacheKey, name);
+            paint(name);
+          } else if (!cached) {
+            el.style.display = "none";
+          }
+        } catch {
+          if (!cached) el.style.display = "none";
+        }
+      };
+
+      render();
+      window.addEventListener("pageshow", render);
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "visible") render();
+      });
+      document.addEventListener("astro:page-load", render);
+      document.addEventListener("astro:after-swap", render);
+    })();
+  </script>
+</main>

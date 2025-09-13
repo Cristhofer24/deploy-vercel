@@ -1,0 +1,269 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+@keyframes border-glow {
+  0%,
+  100% {
+    border-color: rgba(42, 104, 244, 0.4);
+    box-shadow: 0 0 20px rgba(42, 104, 244, 0.2);
+  }
+  50% {
+    border-color: rgba(149, 0, 222, 0.4);
+    box-shadow: 0 0 20px rgba(149, 0, 222, 0.2);
+  }
+}
+
+@keyframes fade-in {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes slide-down {
+  0% {
+    transform: translateY(-50px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes fade-out {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    transform: scale(1);
+    filter: brightness(1);
+  }
+  50% {
+    transform: scale(1.05);
+    filter: brightness(1.2);
+  }
+}
+
+@keyframes slide-in-left {
+  0% {
+    transform: translateX(-100px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slide-in-right {
+  0% {
+    transform: translateX(100px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slide-in-up {
+  0% {
+    transform: translateY(50px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slide-in-scale {
+  0% {
+    transform: translateY(30px) scale(0.95);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes stagger-in {
+  0% {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Animación para el header cuando el sidebar se oculta */
+@keyframes header-expand {
+  0% {
+    transform: translateX(0);
+    width: calc(100% - 16rem); /* Ancho con sidebar (64 * 0.25rem = 16rem) */
+    margin-left: 16rem;
+  }
+  100% {
+    transform: translateX(0);
+    width: 100%;
+    margin-left: 0;
+  }
+}
+
+.animate-border-glow {
+  animation: border-glow 3s ease-in-out infinite;
+}
+
+.animate-fade-in {
+  animation: fade-in 0.8s ease-out;
+}
+
+.animate-slide-down {
+  animation: slide-down 0.6s ease-out;
+}
+
+.animate-fade-out {
+  animation: fade-out 0.5s ease-in;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.animate-slide-in-left {
+  animation: slide-in-left 0.6s ease-out;
+}
+
+.animate-slide-in-right {
+  animation: slide-in-right 0.6s ease-out;
+}
+
+.animate-slide-in-up {
+  animation: slide-in-up 0.6s ease-out;
+}
+
+/* Animaciones con delays específicos para el header */
+.animate-header-logo {
+  animation: slide-down 0.6s ease-out 0.2s both;
+}
+
+.animate-header-text {
+  animation: slide-down 0.6s ease-out 0.4s both;
+}
+
+/* Nuevas animaciones para el formulario */
+.animate-slide-in-scale {
+  animation: slide-in-scale 0.7s ease-out;
+}
+
+.animate-stagger-in {
+  animation: stagger-in 0.5s ease-out;
+}
+
+/* Animaciones específicas para elementos del formulario */
+.animate-form-container {
+  animation: slide-down 0.6s ease-out 0.6s both;
+}
+
+/* Animación para el header */
+.header-fade-in {
+  animation: header-expand 0.5s ease-in-out;
+}
+
+/* Clases base del header */
+.header-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 30;
+  background: white;
+  border-bottom: 1px solid #e5e7eb;
+  transition: all 0.5s ease-in-out;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+}
+
+/* Header cuando el sidebar está abierto (z-index más bajo) */
+.header-sidebar-open {
+  z-index: 30;
+}
+
+/* Header cuando el sidebar está cerrado (z-index más alto) */
+.header-sidebar-closed {
+  z-index: 50;
+}
+
+.header-transition {
+  transition: margin-left 0.5s ease-in-out, width 0.5s ease-in-out, transform 0.5s ease-in-out;
+}
+
+/* Estados del header según el sidebar */
+.header-desktop-sidebar-open {
+  margin-left: 16rem; /* 64 * 0.25rem = 16rem */
+  width: calc(100% - 16rem);
+}
+
+.header-desktop {
+  margin-left: 0;
+  width: 100%;
+}
+
+.header-mobile {
+  margin-left: 0;
+  width: 100%;
+}
+
+/* Layout principal - transiciones */
+.layout-transition {
+  transition: margin-left 0.5s ease-in-out, padding-left 0.5s ease-in-out;
+}
+
+/* Estados del layout principal según el sidebar */
+.main-content-sidebar-open {
+  margin-left: 16rem; /* 64 * 0.25rem = 16rem */
+}
+
+.main-content-full {
+  margin-left: 0;
+}
+
+/* Área de contenido principal */
+.main-content-area {
+  padding-top: 6rem; /* Espacio para el header fijo */
+  min-height: calc(100vh - 4rem);
+}
+
+/* Sidebar */
+.sidebar-container {
+  z-index: 40;
+  transition: all 0.3s ease-in-out;
+  width: 16rem; /* 64 * 0.25rem = 16rem */
+}
+
+/* Sidebar cuando está oculto */
+.sidebar-hidden {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(-100%);
+}
+
+/* Sidebar cuando está visible */
+.sidebar-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(0);
+}
